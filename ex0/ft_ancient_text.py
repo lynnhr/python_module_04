@@ -1,1 +1,29 @@
 import sys
+import typing
+
+
+def main():
+    if len(sys.argv) != 2:
+        print("Usage: ft_ancient_text.py <file>")
+        return
+
+    filename = sys.argv[1]
+    print("=== Cyber Archives Recovery ===")
+    print(f"Accessing file '{filename}'")
+
+    try:
+        file: typing.IO = open(filename, "r")
+    except OSError as e:
+        print(f"Error opening file '{filename}': {e}")
+        return
+
+    print("---")
+    content = file.read()
+    print(content, end="")
+    print("---")
+    file.close()
+    print(f"File '{filename}' closed.")
+
+
+if __name__ == "__main__":
+    main()
