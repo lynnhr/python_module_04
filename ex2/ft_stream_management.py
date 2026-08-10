@@ -2,7 +2,7 @@ import sys
 import typing
 
 
-def main():
+def main() -> None:
     if len(sys.argv) != 2:
         print("Usage: ft_archive_creation.py <file>")
         return
@@ -14,7 +14,10 @@ def main():
     try:
         file: typing.IO = open(filename, "r")
     except OSError as e:
-        print(f"[STDERR] Error opening file '{filename}': {e}", file=sys.stderr)
+        print(
+            f"[STDERR] Error opening file '{filename}': {e}",
+            file=sys.stderr,
+        )
         return
 
     print("---")
@@ -42,7 +45,10 @@ def main():
     try:
         new_file: typing.IO = open(new_filename, "w")
     except OSError as e:
-        print(f"[STDERR] Error opening file '{new_filename}': {e}", file=sys.stderr)
+        print(
+            f"[STDERR] Error opening file '{new_filename}': {e}",
+            file=sys.stderr,
+        )
         print("Data not saved")
         return
 

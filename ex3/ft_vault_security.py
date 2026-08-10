@@ -12,7 +12,7 @@ def secure_archive(filename, action="read", content=""):
         return (False, str(e))
 
 
-def main():
+def main() -> None:
     print("=== Cyber Archives Security ===")
 
     print("Using 'secure_archive' to read from a nonexistent file:")
