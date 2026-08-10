@@ -18,10 +18,13 @@ def main() -> None:
         return
 
     print("---")
+    print()
     content = file.read()
     print(content, end="")
     print("---")
     file.close()
+    print()
+    print("---")
     print(f"File '{filename}' closed.")
 
 
